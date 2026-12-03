@@ -1,4 +1,4 @@
-# EC1801-DLC-EXP1
+<img width="1280" height="666" alt="image" src="https://github.com/user-attachments/assets/62ccdf52-040b-4e94-a3bf-1e46a1e0e295" /># EC1801-DLC-EXP1
 ### EXPERIMENT 1 
 ### MINIMIZATION AND IMPLEMENTATION OF BOOLEAN FUNCTION
 ## Aim
@@ -20,12 +20,45 @@ exp1_boolean_min_tb.v	Verilog testbench
 exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 
 ## Verilog Program
-
-
+//gedit fun.v
+module fun (
+input wire A, 
+input wire B, 
+output wire F 
+); 
+assign F = (~A) | B ;    // F = A' + B 
+endmodule
 
 ## TestBench Program
 
+// gedit tb.v
+module tb;
+    reg A, B;
+    wire F;
+    // Instantiate the design under test (DUT)
+    fun uut (
+        .A(A),
+        .B(B),
+        .F(F)
+    );
 
+ initial begin
+      // ---- VCD dump setup ----
+      $dumpfile("fun.vcd");   // name of the VCD file to be generated
+      $dumpvars(0, tb);   // dump all signals in this testbench hierarchy
+
+ // ---- Apply all 4 input combinations ----
+  $monitor("Time=%0t A=%b B=%b | F=%b", $time, A, B, F);
+
+   A = 0; B = 0; #10;
+   A = 0; B = 1; #10;
+   A = 1; B = 0; #10;
+   A = 1; B = 1; #10;
+
+   #10 $finish;
+    end
+
+endmodule
 
 
 
@@ -84,6 +117,8 @@ was minimized to F=B'D'+BD.
 and successfully implemented using Verilog HDL.
 
 ## OUTPUT
+<img width="1280" height="666" alt="image" src="https://github.com/user-attachments/assets/2d736ff8-746f-4878-a703-156cc4a41606" />
+
 
 
 
